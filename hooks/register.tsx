@@ -1,0 +1,533 @@
+import type { EngineInterface, Register, ThemeSetArgs } from 'claude-code'
+
+import { makeColors } from './make-colors.js'
+
+// Grave Engine: a moonlit graveyard by night, a foggy dusk by day, lit by embers.
+const { theme, problems } = makeColors({
+  label: 'Grave Engine',
+  roles: { accent: '#d9822b', danger: '#b3392f', success: '#5f8a4a', warning: '#c9a227', pro: '#8a6fc0' },
+  light: {
+    gray: {
+      anchors: {
+        'surface-0': '#e3e1db',
+        'surface-1': '#eae8e2',
+        'surface-2': '#f2f0ea',
+        'text-primary': '#1c1e22',
+        'text-secondary': '#43464d',
+        'text-muted': '#5a5d64',
+      },
+    },
+  },
+  dark: {
+    gray: {
+      anchors: {
+        'surface-0': '#111317',
+        'surface-1': '#16191e',
+        'surface-2': '#1c1f25',
+        'surface-3': '#21242b',
+        'text-primary': '#ebe6da',
+        'text-secondary': '#c6c0b2',
+        'text-muted': '#a09a8c',
+      },
+    },
+  },
+})
+
+const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<style>
+  .sky { fill: #0d1016; }
+  .moon { fill: #e9e3cf; }
+  .halo { fill: url(#moonGlow); opacity: 0.8; }
+  .star { fill: #eee9da; opacity: 0.85; transform-box: fill-box; transform-origin: center; animation: twinkle 5s ease-in-out infinite; }
+  .s2 { animation-duration: 6.5s; animation-delay: 1.5s; }
+  .s3 { animation-duration: 8s; animation-delay: 3s; }
+  .s4 { animation-duration: 7s; animation-delay: 4.5s; }
+  .sparkle { fill: #fffbe8; transform-box: fill-box; transform-origin: center; animation: sparkle 6s ease-in-out infinite; }
+  .sp2 { animation-delay: 2.5s; animation-duration: 7.5s; }
+  .shoot { stroke: #fffbe8; stroke-width: 2.5; stroke-linecap: round; opacity: 0; animation: shoot 16s ease-in infinite; }
+  .shoot2 { animation-delay: 9s; animation-duration: 23s; }
+  .halo { animation: glow 12s ease-in-out infinite; }
+  .bat { fill: #050608; animation: fly 38s linear infinite; }
+  .bat2 { animation-duration: 52s; animation-delay: 17s; }
+  .wing { transform-box: fill-box; transform-origin: center; animation: flap 0.9s ease-in-out infinite; }
+  @keyframes sparkle { 0%, 100% { opacity: 0.25; transform: scale(0.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(45deg); } }
+  @keyframes shoot { 0%, 88% { opacity: 0; transform: translate(0, 0); } 90% { opacity: 0.9; } 97% { opacity: 0; transform: translate(-420px, 210px); } 100% { opacity: 0; transform: translate(-420px, 210px); } }
+  @keyframes glow { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+  @keyframes fly { 0% { transform: translate(-120px, 420px); } 50% { transform: translate(800px, 300px); } 100% { transform: translate(1750px, 380px); } }
+  @keyframes flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.35); } }
+  .hill-far { fill: #0f1219; }
+  .hill-near { fill: #0b0d11; }
+  .stone { fill: #08090c; }
+  .ember { fill: #d9822b; opacity: 0.55; animation: flicker 7s ease-in-out infinite; }
+  .fog { fill: #8a93a6; opacity: 0.06; animation: drift 80s linear infinite alternate; }
+  .fog2 { animation-duration: 120s; animation-direction: alternate-reverse; opacity: 0.05; }
+  @keyframes twinkle { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 0.2; transform: scale(0.6); } }
+  @keyframes flicker { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.35; } }
+  @keyframes drift { from { transform: translateX(-120px); } to { transform: translateX(120px); } }
+  .sky { fill: url(#skyNight); }
+  .sky-day { display: none; }
+  .crater { fill: #cfc8b1; opacity: 0.55; }
+  .cloud { fill: #2a2f3b; opacity: 0.55; animation: cloud 140s linear infinite; }
+  .tree { fill: none; stroke: #07080b; stroke-linecap: round; }
+  .fence { fill: none; stroke: #07080b; stroke-width: 3; }
+  .rim { fill: none; stroke: #e9e3cf; stroke-width: 1.5; opacity: 0.18; }
+  .candle-glow { fill: url(#emberGlow); animation: flicker 7s ease-in-out infinite; }
+  .wisp { fill: url(#wispGlow); animation: wisp 26s ease-in-out infinite; }
+  .wisp2 { animation-duration: 34s; animation-delay: 8s; }
+  .wisp-core { fill: #bfe8d8; opacity: 0.7; }
+  .ghost { animation: haunt 120s ease-in-out infinite; }
+  .ghost-body { animation: bob 5s ease-in-out infinite; }
+  .ghost-face { transform-box: fill-box; transform-origin: center; animation: blink 6.3s ease-in-out infinite; }
+  .boo { opacity: 0; animation: boo 120s linear infinite; }
+  .boo-bubble { fill: #e8f0f2; opacity: 0.85; }
+  .boo-text { fill: none; stroke: #0b0e14; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .snuff { animation: snuff 120s linear infinite; }
+  .critter { fill: #07080b; }
+  .critter-line { fill: none; stroke: #07080b; stroke-width: 2; stroke-linecap: round; }
+  .crow { animation: crowhop 26s ease-in-out infinite; }
+  .crow-head { transform-box: fill-box; transform-origin: bottom; animation: tilt 9s ease-in-out infinite; }
+  .crow-wing { transform-box: fill-box; transform-origin: left; animation: crowflap 26s ease-in-out infinite; }
+  .crow-eye { fill: #c9c2a8; }
+  .owl-eye { fill: #d9b24a; transform-box: fill-box; transform-origin: center; animation: owlblink 8s ease-in-out infinite; }
+  .owl-eyes { animation: owllook 17s ease-in-out infinite; }
+  .hand { animation: handrise 54s ease-in-out infinite; }
+  .hand-wave { transform-box: fill-box; transform-origin: bottom; animation: handwave 54s ease-in-out infinite; }
+  .bone { fill: none; stroke: #b9b3a3; stroke-width: 4; stroke-linecap: round; }
+  @keyframes crowhop { 0%, 30% { transform: translate(0, 0); } 32% { transform: translate(0, -14px); } 34%, 70% { transform: translate(0, 0); } 72% { transform: translate(0, -12px); } 74%, 100% { transform: translate(0, 0); } }
+  /* routes: the crow and owl move to a new perch every few minutes */
+  .crow-route { animation: crowroute 600s ease-in-out infinite; }
+  .crow-air { opacity: 0; animation: crowair 600s linear infinite; }
+  .crow-rest { animation: crowrest 600s linear infinite; }
+  .flap { transform-box: fill-box; transform-origin: bottom; animation: fastflap 0.4s ease-in-out infinite; }
+  .owl-route { animation: owlroute 840s ease-in-out infinite; }
+  .owl-air { opacity: 0; animation: owlair 840s linear infinite; }
+  @keyframes crowroute {
+    0%, 24% { transform: translate(320px, 754px) scale(-1, 1); }
+    24.6% { transform: translate(220px, 640px) scale(-1, 1); }
+    25.2%, 49% { transform: translate(120px, 698px) scale(-1, 1); }
+    49.01% { transform: translate(120px, 698px) scale(1, 1); }
+    50% { transform: translate(720px, 560px) scale(1, 1); }
+    51%, 74% { transform: translate(1325px, 688px) scale(1, 1); }
+    74.6% { transform: translate(1400px, 640px) scale(1, 1); }
+    75.2%, 98% { transform: translate(1480px, 730px) scale(1, 1); }
+    98.01% { transform: translate(1480px, 730px) scale(-1, 1); }
+    99% { transform: translate(900px, 560px) scale(-1, 1); }
+    100% { transform: translate(320px, 754px) scale(-1, 1); }
+  }
+  @keyframes crowair {
+    0%, 24%, 25.2%, 49%, 51%, 74%, 75.2%, 98%, 100% { opacity: 0; }
+    24.1%, 25.1%, 49.1%, 50.9%, 74.1%, 75.1%, 98.1%, 99.9% { opacity: 1; }
+  }
+  @keyframes crowrest {
+    0%, 24%, 25.2%, 49%, 51%, 74%, 75.2%, 98%, 100% { opacity: 1; }
+    24.1%, 25.1%, 49.1%, 50.9%, 74.1%, 75.1%, 98.1%, 99.9% { opacity: 0; }
+  }
+  @keyframes fastflap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-0.6); } }
+  @keyframes owlroute {
+    0%, 32% { transform: translate(452px, 572px); }
+    33% { transform: translate(1000px, 430px); }
+    34%, 65% { transform: translate(1525px, 496px); }
+    65.5% { transform: translate(1480px, 560px); }
+    66%, 98% { transform: translate(1427px, 654px); }
+    99% { transform: translate(950px, 450px); }
+    100% { transform: translate(452px, 572px); }
+  }
+  @keyframes owlair {
+    0%, 32%, 34%, 65%, 66%, 98%, 100% { opacity: 0; }
+    32.1%, 33.9%, 65.1%, 65.9%, 98.1%, 99.9% { opacity: 1; }
+  }
+  @keyframes tilt { 0%, 40%, 100% { transform: rotate(0deg); } 45%, 60% { transform: rotate(-22deg); } 65%, 75% { transform: rotate(14deg); } }
+  @keyframes crowflap { 0%, 30%, 34%, 70%, 74%, 100% { transform: scaleX(1) rotate(0deg); } 31%, 33%, 71%, 73% { transform: scaleX(1.2) rotate(-35deg); } 32%, 72% { transform: scaleX(1.2) rotate(10deg); } }
+  @keyframes owlblink { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(0.1); } }
+  @keyframes owllook { 0%, 30%, 100% { transform: translateX(0); } 35%, 55% { transform: translateX(-3px); } 60%, 80% { transform: translateX(3px); } }
+  @keyframes handrise { 0%, 38% { transform: translateY(70px); } 42%, 58% { transform: translateY(0); } 62%, 100% { transform: translateY(70px); } }
+  @keyframes handwave { 0%, 44%, 56%, 100% { transform: rotate(0deg); } 46%, 50% { transform: rotate(-14deg); } 48%, 52% { transform: rotate(14deg); } 54% { transform: rotate(-8deg); } }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+  @keyframes boo { 0%, 50.5% { opacity: 0; } 51.5%, 56% { opacity: 1; } 57%, 100% { opacity: 0; } }
+  @keyframes snuff { 0%, 76% { opacity: 1; } 77%, 84% { opacity: 0; } 86%, 100% { opacity: 1; } }
+  .ghost-sheet { fill: #e8f0f2; opacity: 0.42; }
+  .ghost-glow { fill: url(#ghostGlow); }
+  .ghost-eye { fill: #0b0e14; opacity: 0.8; }
+  .ghost-hem { animation: hem 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: top; }
+  /* one long routine: drift, hide, peek, boo, loop, blow out a candle, get spooked, leave */
+  @keyframes haunt {
+    0% { transform: translate(340px, 683px) scale(1, 1) rotate(0deg); opacity: 0; }
+    3% { transform: translate(340px, 683px) scale(1, 1) rotate(0deg); opacity: 1; }
+    14% { transform: translate(470px, 663px) scale(1, 1) rotate(0deg); }
+    16% { transform: translate(470px, 663px) scale(-1, 1) rotate(0deg); }
+    24% { transform: translate(230px, 663px) scale(-1, 1) rotate(0deg); }
+    27% { transform: translate(230px, 663px) scale(-1, 1) rotate(0deg); }
+    31% { transform: translate(230px, 840px) scale(-1, 1) rotate(0deg); }
+    36% { transform: translate(120px, 840px) scale(1, 1) rotate(0deg); }
+    39% { transform: translate(120px, 708px) scale(1, 1) rotate(0deg); }
+    41% { transform: translate(120px, 708px) scale(-1, 1) rotate(0deg); }
+    43% { transform: translate(120px, 708px) scale(1, 1) rotate(0deg); }
+    45% { transform: translate(120px, 840px) scale(1, 1) rotate(0deg); }
+    48% { transform: translate(300px, 840px) scale(1, 1) rotate(0deg); }
+    50% { transform: translate(300px, 650px) scale(1.35, 1.35) rotate(0deg); }
+    57% { transform: translate(300px, 650px) scale(1.35, 1.35) rotate(0deg); }
+    60% { transform: translate(300px, 650px) scale(1, 1) rotate(0deg); }
+    63% { transform: translate(340px, 590px) scale(1, 1) rotate(180deg); }
+    66% { transform: translate(300px, 650px) scale(1, 1) rotate(360deg); }
+    72% { transform: translate(195px, 745px) scale(-1, 1) rotate(360deg); }
+    74% { transform: translate(195px, 745px) scale(-1.15, 0.9) rotate(360deg); }
+    76% { transform: translate(195px, 745px) scale(-0.9, 1.1) rotate(360deg); }
+    78% { transform: translate(195px, 745px) scale(-1, 1) rotate(360deg); }
+    83% { transform: translate(195px, 745px) scale(-1, 1) rotate(360deg); }
+    85% { transform: translate(400px, 600px) scale(0.85, 0.85) rotate(372deg); }
+    87% { transform: translate(400px, 600px) scale(0.85, 0.85) rotate(348deg); }
+    89% { transform: translate(400px, 600px) scale(0.85, 0.85) rotate(360deg); }
+    96% { transform: translate(340px, 683px) scale(1, 1) rotate(360deg); opacity: 1; }
+    100% { transform: translate(340px, 683px) scale(1, 1) rotate(360deg); opacity: 0; }
+  }
+  @keyframes bob { 0%, 100% { transform: translate(0, 0) rotate(-3deg); } 50% { transform: translate(0, -14px) rotate(3deg); } }
+  @keyframes hem { 0%, 100% { transform: skewX(-6deg); } 50% { transform: skewX(6deg); } }
+  @keyframes cloud { from { transform: translateX(-500px); } to { transform: translateX(2100px); } }
+  @keyframes wisp { 0%, 100% { transform: translate(0, 0); opacity: 0.2; } 25% { transform: translate(40px, -25px); opacity: 0.8; } 50% { transform: translate(90px, -5px); opacity: 0.5; } 75% { transform: translate(40px, 15px); opacity: 0.8; } }
+  @media (prefers-color-scheme: light) {
+    .sky { display: none; }
+    .sky-day { display: inline; fill: url(#skyDay); }
+    .crater { opacity: 0.2; }
+    .cloud { fill: #f2f0ea; opacity: 0.7; }
+    .tree, .fence { stroke: #9a978f; }
+    .rim { opacity: 0; }
+    .wisp, .ghost, .boo { display: none; }
+    .critter { fill: #9a978f; }
+    .critter-line { stroke: #9a978f; }
+    .bone { stroke: #8f8b83; }
+    .moon { fill: #f4f1e8; }
+    .halo { opacity: 0.6; animation: none; }
+    .star, .sparkle, .shoot { display: none; }
+    .bat { fill: #6f6c66; }
+    .hill-far { fill: #c9c6bf; }
+    .hill-near { fill: #b8b5ae; }
+    .stone { fill: #a19e97; }
+    .ember { opacity: 0.35; }
+    .fog { fill: #ffffff; opacity: 0.25; }
+    .fog2 { opacity: 0.2; }
+  }
+</style>
+<defs>
+  <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#07090e"/>
+    <stop offset="0.6" stop-color="#111725"/>
+    <stop offset="1" stop-color="#1a2030"/>
+  </linearGradient>
+  <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#cfd2d6"/>
+    <stop offset="1" stop-color="#e6e0d4"/>
+  </linearGradient>
+  <radialGradient id="emberGlow">
+    <stop offset="0" stop-color="#ffb15c" stop-opacity="0.6"/>
+    <stop offset="1" stop-color="#d9822b" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="moonGlow">
+    <stop offset="0.3" stop-color="#e9e3cf" stop-opacity="0.5"/>
+    <stop offset="0.55" stop-color="#e9e3cf" stop-opacity="0.12"/>
+    <stop offset="1" stop-color="#e9e3cf" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="ghostGlow">
+    <stop offset="0" stop-color="#d8eef0" stop-opacity="0.22"/>
+    <stop offset="1" stop-color="#d8eef0" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="wispGlow">
+    <stop offset="0" stop-color="#9fe0c8" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#5fb39a" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect class="sky" width="1600" height="1000"/>
+<rect class="sky-day" width="1600" height="1000"/>
+<!-- stars -->
+<circle class="star" cx="120" cy="90" r="2.5"/>
+<circle class="star s2" cx="300" cy="180" r="2"/>
+<circle class="star s3" cx="460" cy="70" r="2.5"/>
+<circle class="star s4" cx="640" cy="150" r="2"/>
+<circle class="star s2" cx="820" cy="50" r="2"/>
+<circle class="star s4" cx="980" cy="120" r="2"/>
+<circle class="star" cx="1120" cy="60" r="2.5"/>
+<circle class="star s3" cx="1500" cy="230" r="2"/>
+<circle class="star s2" cx="60" cy="300" r="2"/>
+<circle class="star s3" cx="220" cy="380" r="1.5"/>
+<circle class="star s4" cx="1220" cy="300" r="1.5"/>
+<circle class="star" cx="1560" cy="90" r="2"/>
+<circle class="star s2" cx="730" cy="330" r="1.5"/>
+<!-- four point sparkles -->
+<path class="sparkle" d="M380 260 L384 274 L398 278 L384 282 L380 296 L376 282 L362 278 L376 274 Z"/>
+<path class="sparkle sp2" d="M1060 230 L1063 241 L1074 244 L1063 247 L1060 258 L1057 247 L1046 244 L1057 241 Z"/>
+<!-- shooting stars -->
+<line class="shoot" x1="1250" y1="60" x2="1330" y2="20"/>
+<line class="shoot shoot2" x1="700" y1="90" x2="770" y2="55"/>
+<!-- moon -->
+<circle class="halo" cx="1360" cy="170" r="190"/>
+<circle class="moon" cx="1360" cy="170" r="62"/>
+<circle class="crater" cx="1342" cy="150" r="11"/>
+<circle class="crater" cx="1378" cy="188" r="8"/>
+<circle class="crater" cx="1385" cy="148" r="5"/>
+<circle class="crater" cx="1340" cy="192" r="4"/>
+<!-- a thin cloud drifting past -->
+<path class="cloud" d="M0 210 Q40 185 90 195 Q130 170 180 190 Q230 180 260 205 Q200 222 120 218 Q50 224 0 210 Z"/>
+<!-- bats -->
+<g class="bat" transform="translate(-200 -200)"><g class="wing"><path d="M0 0 Q-14 -12 -28 -4 Q-20 0 -16 6 Q-8 2 0 6 Q8 2 16 6 Q20 0 28 -4 Q14 -12 0 0 Z"/></g></g>
+<g class="bat bat2" transform="translate(-200 -200)"><g class="wing"><path d="M0 0 Q-10 -9 -20 -3 Q-14 0 -11 4 Q-6 1 0 4 Q6 1 11 4 Q14 0 20 -3 Q10 -9 0 0 Z"/></g></g>
+<!-- hills -->
+<path class="hill-far" d="M0 720 Q300 640 620 700 T1200 680 T1600 650 V1000 H0 Z"/>
+<!-- a dead tree on the far hill -->
+<path class="tree" stroke-width="11" d="M418 810 Q412 700 428 590"/>
+<path class="tree" stroke-width="6" d="M416 790 Q398 800 384 812 M420 792 Q440 800 456 812"/>
+<path class="tree" stroke-width="5" d="M426 620 Q456 600 474 566 M422 646 Q392 628 378 598 M428 592 Q420 560 436 536 M466 578 Q484 570 494 552 M384 606 Q366 600 356 586"/>
+<!-- a skeleton hand, rising from the right hand graves now and then -->
+<g class="hand" transform="translate(0 70)"><g class="hand-wave">
+  <path class="bone" d="M1240 830 V786 M1240 786 L1228 760 M1236 784 L1232 752 M1240 784 L1241 750 M1244 785 L1250 754 M1238 790 L1222 776"/>
+</g></g>
+<!-- a ghost, behind the near hill and graves so it can hide and peek -->
+<g class="ghost" transform="translate(340 683)"><g class="ghost-body"><g transform="translate(0 37)">
+  <ellipse class="ghost-glow" cx="0" cy="-30" rx="60" ry="70"/>
+  <path class="ghost-sheet" d="M-24 0 V-46 Q-24 -74 0 -74 Q24 -74 24 -46 V0 Z"/>
+  <path class="ghost-sheet ghost-hem" d="M-24 -1 L-24 6 Q-18 14 -12 6 Q-6 -2 0 8 Q6 16 12 6 Q18 -2 24 8 L24 -1 Z"/>
+  <g class="ghost-face">
+    <ellipse class="ghost-eye" cx="-8" cy="-50" rx="3.5" ry="5"/>
+    <ellipse class="ghost-eye" cx="8" cy="-50" rx="3.5" ry="5"/>
+  </g>
+  <ellipse class="ghost-eye" cx="0" cy="-36" rx="4" ry="3"/>
+</g></g></g>
+<path class="hill-near" d="M0 820 Q260 760 520 800 T1100 790 T1600 760 V1000 H0 Z"/>
+<!-- iron fence along the near hill -->
+<path class="fence" d="M20 806 L360 790 M20 780 L360 766 M40 812 V770 M80 810 V768 M120 808 V766 M160 806 V764 M200 803 V762 M240 801 V760 M280 799 V758 M320 796 V756 M1180 784 L1590 762 M1180 762 L1590 740 M1200 784 V746 M1240 782 V744 M1280 780 V742 M1380 775 V737 M1480 770 V732 M1580 764 V726"/>
+<!-- left graves -->
+<path class="stone" d="M90 800 V730 Q90 700 120 700 Q150 700 150 730 V800 Z"/>
+<path class="stone" d="M200 795 V700 H214 V730 H236 V744 H214 V795 Z"/>
+<path class="stone" d="M280 805 V745 Q280 725 300 725 Q320 725 320 745 V805 Z"/>
+<!-- right graves and a crooked spire -->
+<path class="stone" d="M1300 780 V715 Q1300 690 1325 690 Q1350 690 1350 715 V780 Z"/>
+<path class="stone" d="M1420 770 V680 H1434 V710 H1456 V724 H1434 V770 Z"/>
+<path class="stone" d="M1500 770 V600 L1525 520 L1550 600 V770 Z"/>
+<!-- an owl: the tree branch, the spire and the cross -->
+<g class="owl-route" transform="translate(452 572)">
+  <g class="owl-air">
+    <path class="critter flap" d="M-10 -2 Q-34 -22 -46 -6 Q-30 -8 -10 6 Z M10 -2 Q34 -22 46 -6 Q30 -8 10 6 Z"/>
+  </g>
+  <path class="critter" d="M-13 26 Q-16 6 -11 -4 L-13 -16 L-5 -9 Q0 -11 5 -9 L13 -16 L11 -4 Q16 6 13 26 Z"/>
+  <g class="owl-eyes">
+    <circle class="owl-eye" cx="-5" cy="-2" r="3.5"/>
+    <circle class="owl-eye" cx="5" cy="-2" r="3.5"/>
+  </g>
+</g>
+<!-- a crow: the fence posts and the grave tops -->
+<g class="crow-route" transform="translate(320 754)"><g class="crow">
+  <path class="critter" d="M-14 -2 Q-12 -14 2 -14 Q12 -14 14 -6 L24 -2 L12 -2 Q8 2 -2 2 Z"/>
+  <g class="crow-rest"><path class="critter crow-wing" d="M-6 -10 Q-22 -12 -26 -4 Q-16 -4 -4 -2 Z"/></g>
+  <g class="crow-air"><path class="critter flap" d="M-8 -10 Q-18 -40 -34 -34 Q-22 -22 -2 -8 Z"/></g>
+  <path class="critter-line" d="M-12 -2 L-16 4 M-4 0 V6"/>
+  <g class="crow-head">
+    <circle class="critter" cx="10" cy="-18" r="7"/>
+    <path class="critter" d="M15 -20 L25 -17 L15 -15 Z"/>
+    <circle class="crow-eye" cx="12" cy="-19" r="1.4"/>
+  </g>
+</g></g>
+<!-- moonlight on the stone tops -->
+<path class="rim" d="M90 730 Q90 700 120 700 Q150 700 150 730"/>
+<path class="rim" d="M1300 715 Q1300 690 1325 690 Q1350 690 1350 715"/>
+<path class="rim" d="M1525 520 L1550 600"/>
+<!-- grave candles -->
+<g class="snuff">
+  <circle class="candle-glow" cx="160" cy="790" r="34"/>
+  <circle class="ember" cx="160" cy="792" r="5"/>
+</g>
+<circle class="candle-glow" cx="1365" cy="770" r="34"/>
+<circle class="ember" cx="1365" cy="772" r="5"/>
+<!-- the ghost says boo -->
+<g class="boo" transform="translate(340 530)">
+  <path class="boo-bubble" d="M0 14 Q0 0 14 0 H96 Q110 0 110 14 V36 Q110 50 96 50 H30 L12 66 L16 50 H14 Q0 50 0 36 Z"/>
+  <path class="boo-text" d="M16 13 V37 M16 13 H23 Q29 13 29 19 Q29 25 23 25 H16 M23 25 Q30 25 30 31 Q30 37 23 37 H16"/>
+  <ellipse class="boo-text" cx="45" cy="25" rx="7" ry="12"/>
+  <ellipse class="boo-text" cx="66" cy="25" rx="7" ry="12"/>
+  <path class="boo-text" d="M84 13 V30 M84 37 V37.5"/>
+</g>
+<!-- will o the wisps -->
+<g class="wisp"><circle cx="230" cy="740" r="26"/><circle class="wisp-core" cx="230" cy="740" r="3"/></g>
+<g class="wisp wisp2"><circle cx="1210" cy="720" r="22"/><circle class="wisp-core" cx="1210" cy="720" r="2.5"/></g>
+<!-- fog -->
+<ellipse class="fog" cx="400" cy="820" rx="700" ry="70"/>
+<ellipse class="fog fog2" cx="1200" cy="760" rx="650" ry="60"/>
+</svg>`
+
+// Laid over the scene for a few seconds when Claude finishes a reply: a ghost
+// pops up, cheers with a WOO bubble and a burst of stars, then sinks away.
+const CHEER = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<style>
+  .c-ghost { animation: c-rise 6s ease-in-out 1 both; }
+  .c-jump { animation: c-jump 0.7s ease-in-out 1.2s 5 both; }
+  .c-sheet { fill: #e8f0f2; opacity: 0.55; }
+  .c-glow { fill: url(#cGlow); }
+  .c-ink { fill: #0b0e14; opacity: 0.85; }
+  .c-arm { transform-box: fill-box; animation: c-wave 0.35s ease-in-out infinite alternate; }
+  .c-arm-l { transform-origin: right bottom; }
+  .c-arm-r { transform-origin: left bottom; animation-delay: 0.17s; }
+  .c-bubble { opacity: 0; animation: c-pop 6s ease-out 1 both; }
+  .c-bubble-fill { fill: #e8f0f2; opacity: 0.9; }
+  .c-text { fill: none; stroke: #0b0e14; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .c-star { opacity: 0; transform-box: fill-box; transform-origin: center; animation: c-burst 2.4s ease-out 1.3s 1 both; }
+  .c2 { animation-delay: 1.5s; } .c3 { animation-delay: 1.7s; } .c4 { animation-delay: 2.6s; } .c5 { animation-delay: 2.8s; }
+  .gold { fill: #f0c36a; } .ember { fill: #e0904a; } .mint { fill: #9fe0c8; } .bone { fill: #f2ecdc; }
+  @keyframes c-rise { 0% { transform: translate(470px, 940px); opacity: 0; } 14% { transform: translate(470px, 650px); opacity: 1; } 84% { transform: translate(470px, 650px); opacity: 1; } 100% { transform: translate(470px, 940px); opacity: 0; } }
+  @keyframes c-jump { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(4px) scale(1.08, 0.9); } 50% { transform: translateY(-34px) scale(0.95, 1.06); } }
+  @keyframes c-wave { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+  @keyframes c-pop { 0%, 18% { opacity: 0; transform: translate(520px, 520px) scale(0.4); } 24% { opacity: 1; transform: translate(520px, 520px) scale(1.1); } 28%, 80% { opacity: 1; transform: translate(520px, 520px) scale(1); } 88%, 100% { opacity: 0; transform: translate(520px, 520px) scale(1); } }
+  @keyframes c-burst { 0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0deg); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(160deg); } }
+  @media (prefers-color-scheme: light) {
+    .c-sheet { fill: #ffffff; opacity: 0.8; }
+  }
+</style>
+<defs>
+  <radialGradient id="cGlow">
+    <stop offset="0" stop-color="#d8eef0" stop-opacity="0.3"/>
+    <stop offset="1" stop-color="#d8eef0" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<g class="c-ghost" transform="translate(470 650)"><g class="c-jump"><g transform="scale(1.4)">
+  <ellipse class="c-glow" cx="0" cy="-36" rx="70" ry="80"/>
+  <path class="c-sheet c-arm c-arm-l" d="M-22 -40 Q-40 -56 -44 -76 Q-34 -74 -18 -54 Z"/>
+  <path class="c-sheet c-arm c-arm-r" d="M22 -40 Q40 -56 44 -76 Q34 -74 18 -54 Z"/>
+  <path class="c-sheet" d="M-24 0 V-46 Q-24 -74 0 -74 Q24 -74 24 -46 V0 L18 8 L12 0 L6 8 L0 0 L-6 8 L-12 0 L-18 8 Z"/>
+  <path class="c-ink" d="M-13 -54 Q-8 -60 -3 -54 M3 -54 Q8 -60 13 -54" fill="none" stroke="#0b0e14" stroke-width="2.5" stroke-linecap="round"/>
+  <path class="c-ink" d="M-9 -42 H9 Q8 -28 0 -28 Q-8 -28 -9 -42 Z"/>
+</g></g></g>
+<g transform="translate(470 560)">
+  <path class="c-star gold" style="--dx: -150px; --dy: -120px" d="M0 -9 L3 -3 L9 0 L3 3 L0 9 L-3 3 L-9 0 L-3 -3 Z"/>
+  <path class="c-star ember c2" style="--dx: 140px; --dy: -140px" d="M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2 Z"/>
+  <path class="c-star mint c3" style="--dx: -60px; --dy: -200px" d="M0 -8 L3 -3 L8 0 L3 3 L0 8 L-3 3 L-8 0 L-3 -3 Z"/>
+  <path class="c-star bone c4" style="--dx: 180px; --dy: -40px" d="M0 -6 L2 -2 L6 0 L2 2 L0 6 L-2 2 L-6 0 L-2 -2 Z"/>
+  <path class="c-star gold c5" style="--dx: -190px; --dy: -20px" d="M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2 Z"/>
+  <path class="c-star mint c2" style="--dx: 60px; --dy: -220px" d="M0 -6 L2 -2 L6 0 L2 2 L0 6 L-2 2 L-6 0 L-2 -2 Z"/>
+  <path class="c-star ember c4" style="--dx: -110px; --dy: -230px" d="M0 -6 L2 -2 L6 0 L2 2 L0 6 L-2 2 L-6 0 L-2 -2 Z"/>
+  <path class="c-star bone c5" style="--dx: 120px; --dy: -210px" d="M0 -8 L3 -3 L8 0 L3 3 L0 8 L-3 3 L-8 0 L-3 -3 Z"/>
+</g>
+<g class="c-bubble" transform="translate(520 520)">
+  <path class="c-bubble-fill" d="M0 14 Q0 0 14 0 H120 Q134 0 134 14 V36 Q134 50 120 50 H24 L6 66 L12 50 H14 Q0 50 0 36 Z"/>
+  <path class="c-text" d="M14 13 L19 37 L24 21 L29 37 L34 13"/>
+  <ellipse class="c-text" cx="52" cy="25" rx="8" ry="12"/>
+  <ellipse class="c-text" cx="76" cy="25" rx="8" ry="12"/>
+  <path class="c-text" d="M96 13 V30 M96 37 V37.5 M108 13 V30 M108 37 V37.5"/>
+</g>
+</svg>`
+
+const CHEER_MS = 6500
+let cheerCount = 0
+let isCheering = false
+// Which plugin last drew the backdrop; another theme plugin can paint over ours.
+let backdropOwner = ''
+
+const BASE: ThemeSetArgs = {
+  colors: theme,
+  backdrop: { scene: 'graveyard', glass: { blur: 10, opacity: 0.62 } },
+}
+
+// Remembered across sessions: true once the person turns the graveyard off.
+const OFF_KEY = 'off'
+
+// Take the backdrop back when another theme plugin painted over it,
+// unless the person turned the graveyard off.
+async function reclaim($: EngineInterface): Promise<void> {
+  if (backdropOwner === '' || backdropOwner.startsWith('grave-theme')) {
+    return
+  }
+
+  if ((await $.store.get(OFF_KEY)) === true) {
+    return
+  }
+  backdropOwner = ''
+  await $.theme.set(BASE)
+}
+
+export const register: Register = on => {
+  on('session.start', async ($, e, next) => {
+    await $.command.register({
+      name: 'grave',
+      description: 'Graveyard theme: /grave on or /grave off',
+    })
+    const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
+
+    if (unpainted !== undefined) {
+      $.ui.toast(unpainted)
+    }
+
+    if ((await $.store.get(OFF_KEY)) !== true) {
+      const set = await $.theme.set(BASE)
+
+      if (!set.isDrawn) {
+        $.ui.status(set.reason)
+      }
+    }
+
+    return next(e)
+  })
+
+  on('command.run', { command: 'grave' }, async ($, e) => {
+    const word = e.args.trim().toLowerCase()
+
+    if (word === 'off') {
+      await $.store.set(OFF_KEY, true)
+      await $.theme.clear()
+
+      return { text: 'Graveyard theme off. /grave on brings it back.' }
+    }
+    await $.store.set(OFF_KEY, false)
+    await $.theme.set(BASE)
+
+    return { text: 'Graveyard theme on.' }
+  })
+
+  on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
+    if (e.surface !== 'desktop' && e.surface !== 'mobile') {
+      return next(e)
+    }
+    // Note who owns the backdrop, so a turn hook can take it back.
+    backdropOwner = e.props.plugin
+
+    if (!e.props.plugin.startsWith('grave-theme')) {
+      return next(e)
+    }
+    const { Box, Svg } = $.ui.resolve(e)
+    const scene = <Svg source={SCENE} alt="A moonlit graveyard with drifting fog" />
+
+    if (!isCheering) {
+      return scene
+    }
+
+    return (
+      <Box position="relative" width="100%" height="100%">
+        {scene}
+        <Box key={`cheer-${cheerCount}`} position="absolute" top={0} left={0} right={0} bottom={0}>
+          <Svg source={CHEER} alt="A ghost cheering" />
+        </Box>
+      </Box>
+    )
+  })
+
+  on('turn.start', async ($, e, next) => {
+    await reclaim($)
+
+    return next(e)
+  })
+
+  // The ghost cheers when a reply of the main conversation finishes.
+  on('turn.complete', async ($, e, next) => {
+    const done = await next(e)
+    await reclaim($)
+
+    if (e.agentId === undefined && e.reason === 'answer') {
+      cheerCount += 1
+      isCheering = true
+      const mine = cheerCount
+      $.ui.invalidate('ui.render')
+      $.clock.after(CHEER_MS, () => {
+        if (mine === cheerCount) {
+          isCheering = false
+          $.ui.invalidate('ui.render')
+        }
+      })
+    }
+
+    return done
+  })
+}

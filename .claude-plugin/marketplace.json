@@ -1,0 +1,6 @@
+{
+  "name": "grave-mods",
+  "description": "Grave theme: an animated moonlit graveyard behind the Claude desktop app",
+  "owner": { "name": "Firebat" },
+  "plugins": [{ "name": "grave-theme", "source": "./" }]
+}
