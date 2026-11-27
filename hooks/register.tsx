@@ -98,6 +98,19 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
   .crow-eye { fill: #c9c2a8; }
   .owl-eye { fill: #d9b24a; transform-box: fill-box; transform-origin: center; animation: owlblink 8s ease-in-out infinite; }
   .owl-eyes { animation: owllook 17s ease-in-out infinite; }
+  /* owl antics: tilts its head, puffs up and hoots, turns its head right round, winks, dozes off */
+  .owl-tilt { transform-box: fill-box; transform-origin: bottom; animation: owltilt 19s ease-in-out infinite; }
+  .owl-puff { transform-box: fill-box; transform-origin: bottom; animation: owlpuff 33s ease-in-out infinite; }
+  .owl-back { animation: owlback 41s ease-in-out infinite; }
+  .owl-sleepy { transform-box: fill-box; transform-origin: center; animation: owlsleepy 47s ease-in-out infinite; }
+  .owl-wink { transform-box: fill-box; transform-origin: center; animation: owlwink 29s ease-in-out infinite; }
+  .hoot { fill: none; stroke: #c9c2a8; stroke-width: 2; stroke-linecap: round; opacity: 0; animation: hoot 33s linear infinite; }
+  @keyframes owltilt { 0%, 30%, 50%, 55%, 72%, 100% { transform: rotate(0deg); } 35%, 45% { transform: rotate(-12deg); } 60%, 68% { transform: rotate(10deg); } }
+  @keyframes owlpuff { 0%, 58%, 72%, 78%, 82%, 86%, 100% { transform: scale(1, 1); } 61%, 69% { transform: scale(1.14, 1.06); } 80%, 84% { transform: scale(1.05, 0.94); } }
+  @keyframes hoot { 0%, 79%, 81.5%, 83%, 85.5%, 100% { opacity: 0; } 80%, 84% { opacity: 0.9; } }
+  @keyframes owlback { 0%, 54%, 66%, 100% { opacity: 1; } 57%, 63% { opacity: 0; } }
+  @keyframes owlsleepy { 0%, 20%, 42%, 100% { transform: scaleY(1); } 24%, 38% { transform: scaleY(0.3); } }
+  @keyframes owlwink { 0%, 48%, 54%, 100% { transform: scaleY(1); } 50%, 52% { transform: scaleY(0.1); } }
   .hand { animation: handrise 54s ease-in-out infinite; }
   .hand-wave { transform-box: fill-box; transform-origin: bottom; animation: handwave 54s ease-in-out infinite; }
   .bone { fill: none; stroke: #b9b3a3; stroke-width: 4; stroke-linecap: round; }
@@ -229,7 +242,7 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
     .wisp, .ghost, .boo { display: none; }
     .critter { fill: #9a978f; }
     .critter-line { stroke: #9a978f; }
-    .caw { stroke: #6f6c66; }
+    .caw, .hoot { stroke: #6f6c66; }
     .bone { stroke: #8f8b83; }
     .moon { fill: #f4f1e8; }
     .halo { opacity: 0.6; animation: none; }
@@ -343,11 +356,14 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
   <g class="owl-air">
     <path class="critter flap" d="M-10 -2 Q-34 -22 -46 -6 Q-30 -8 -10 6 Z M10 -2 Q34 -22 46 -6 Q30 -8 10 6 Z"/>
   </g>
-  <path class="critter" d="M-13 26 Q-16 6 -11 -4 L-13 -16 L-5 -9 Q0 -11 5 -9 L13 -16 L11 -4 Q16 6 13 26 Z"/>
-  <g class="owl-eyes">
-    <circle class="owl-eye" cx="-5" cy="-2" r="3.5"/>
-    <circle class="owl-eye" cx="5" cy="-2" r="3.5"/>
-  </g>
+  <g class="owl-tilt"><g class="owl-puff">
+    <path class="critter" d="M-13 26 Q-16 6 -11 -4 L-13 -16 L-5 -9 Q0 -11 5 -9 L13 -16 L11 -4 Q16 6 13 26 Z"/>
+    <g class="owl-back"><g class="owl-sleepy"><g class="owl-eyes">
+      <circle class="owl-eye" cx="-5" cy="-2" r="3.5"/>
+      <g class="owl-wink"><circle class="owl-eye" cx="5" cy="-2" r="3.5"/></g>
+    </g></g></g>
+  </g></g>
+  <path class="hoot" d="M17 -14 Q21 -19 25 -14 M20 -22 Q25 -28 30 -22"/>
 </g>
 <!-- a crow: the fence posts and the grave tops -->
 <g class="crow-route" transform="translate(320 754)"><g class="crow"><g class="crow-turn">

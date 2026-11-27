@@ -7,7 +7,7 @@ What lives in it:
 
 - A ghost with a long routine on both sides of the graveyard: wandering, hiding underground, peeking over a
   grave, a BOO bubble, a loop-the-loop, and blowing out a candle.
-- A crow that pecks, caws, turns round and stretches, and an owl; both fly to a new perch every few minutes, a skeleton hand
+- A crow that pecks, caws, turns round and stretches, and an owl that tilts, hoots, winks, dozes and turns its head right round; both fly to a new perch every few minutes, a skeleton hand
   that waves now and then, bats, shooting stars, will-o'-the-wisps and drifting fog.
 
 There is no sound. Everything moves slowly, keeps to the edges, and holds still
