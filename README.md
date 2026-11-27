@@ -5,10 +5,8 @@ night-sky colours and ember-orange highlights (a foggy dusk in light mode).
 
 What lives in it:
 
-- A ghost with a two-minute routine: wandering, hiding underground, peeking over a
+- A ghost with a long routine on both sides of the graveyard: wandering, hiding underground, peeking over a
   grave, a BOO bubble, a loop-the-loop, and blowing out a candle.
-- A second ghost that pops up and cheers with a WOO bubble whenever Claude
-  finishes a reply.
 - A crow and an owl that fly to a new perch every few minutes, a skeleton hand
   that waves now and then, bats, shooting stars, will-o'-the-wisps and drifting fog.
 
