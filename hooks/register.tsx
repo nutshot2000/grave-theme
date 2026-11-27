@@ -85,7 +85,15 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
   .critter { fill: #07080b; }
   .critter-line { fill: none; stroke: #07080b; stroke-width: 2; stroke-linecap: round; }
   .crow { animation: crowhop 26s ease-in-out infinite; }
-  .crow-head { transform-box: fill-box; transform-origin: bottom; animation: tilt 9s ease-in-out infinite; }
+  .crow-head { transform-box: fill-box; transform-origin: bottom; animation: crowhead 23s ease-in-out infinite; }
+  .crow-turn { transform-box: fill-box; transform-origin: center; animation: crowturn 37s ease-in-out infinite; }
+  .crow-jaw { transform-box: fill-box; transform-origin: left top; animation: crowjaw 31s ease-in-out infinite; }
+  .caw { fill: none; stroke: #c9c2a8; stroke-width: 2; stroke-linecap: round; opacity: 0; animation: caw 31s linear infinite; }
+  /* crow antics: looks around and pecks, turns round on its perch, caws now and then */
+  @keyframes crowhead { 0%, 14%, 100% { transform: rotate(0deg); } 18%, 28% { transform: rotate(-22deg); } 32%, 40% { transform: rotate(14deg); } 44%, 58% { transform: rotate(0deg); } 61%, 65%, 69% { transform: rotate(48deg); } 63%, 67%, 71% { transform: rotate(4deg); } 74% { transform: rotate(0deg); } 82%, 88% { transform: rotate(-10deg); } 92% { transform: rotate(0deg); } }
+  @keyframes crowturn { 0%, 44%, 84%, 100% { transform: scaleX(1); } 47%, 81% { transform: scaleX(-1); } }
+  @keyframes crowjaw { 0%, 70%, 74%, 78%, 100% { transform: rotate(0deg); } 72%, 76% { transform: rotate(30deg); } }
+  @keyframes caw { 0%, 71.5%, 74.5%, 75.5%, 78.5%, 100% { opacity: 0; } 72%, 74%, 76%, 78% { opacity: 0.9; } }
   .crow-wing { transform-box: fill-box; transform-origin: left; animation: crowflap 26s ease-in-out infinite; }
   .crow-eye { fill: #c9c2a8; }
   .owl-eye { fill: #d9b24a; transform-box: fill-box; transform-origin: center; animation: owlblink 8s ease-in-out infinite; }
@@ -137,7 +145,7 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
     32.1%, 33.9%, 65.1%, 65.9%, 98.1%, 99.9% { opacity: 1; }
   }
   @keyframes tilt { 0%, 40%, 100% { transform: rotate(0deg); } 45%, 60% { transform: rotate(-22deg); } 65%, 75% { transform: rotate(14deg); } }
-  @keyframes crowflap { 0%, 30%, 34%, 70%, 74%, 100% { transform: scaleX(1) rotate(0deg); } 31%, 33%, 71%, 73% { transform: scaleX(1.2) rotate(-35deg); } 32%, 72% { transform: scaleX(1.2) rotate(10deg); } }
+  @keyframes crowflap { 0%, 30%, 34%, 49%, 58%, 70%, 74%, 100% { transform: scaleX(1) rotate(0deg); } 31%, 33%, 71%, 73% { transform: scaleX(1.2) rotate(-35deg); } 32%, 72% { transform: scaleX(1.2) rotate(10deg); } 51%, 56% { transform: scaleX(1.35) rotate(-58deg); } 53.5% { transform: scaleX(1.35) rotate(-50deg); } }
   @keyframes owlblink { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(0.1); } }
   @keyframes owllook { 0%, 30%, 100% { transform: translateX(0); } 35%, 55% { transform: translateX(-3px); } 60%, 80% { transform: translateX(3px); } }
   @keyframes handrise { 0%, 38% { transform: translateY(70px); } 42%, 58% { transform: translateY(0); } 62%, 100% { transform: translateY(70px); } }
@@ -221,6 +229,7 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
     .wisp, .ghost, .boo { display: none; }
     .critter { fill: #9a978f; }
     .critter-line { stroke: #9a978f; }
+    .caw { stroke: #6f6c66; }
     .bone { stroke: #8f8b83; }
     .moon { fill: #f4f1e8; }
     .halo { opacity: 0.6; animation: none; }
@@ -341,17 +350,19 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
   </g>
 </g>
 <!-- a crow: the fence posts and the grave tops -->
-<g class="crow-route" transform="translate(320 754)"><g class="crow">
+<g class="crow-route" transform="translate(320 754)"><g class="crow"><g class="crow-turn">
   <path class="critter" d="M-14 -2 Q-12 -14 2 -14 Q12 -14 14 -6 L24 -2 L12 -2 Q8 2 -2 2 Z"/>
   <g class="crow-rest"><path class="critter crow-wing" d="M-6 -10 Q-22 -12 -26 -4 Q-16 -4 -4 -2 Z"/></g>
   <g class="crow-air"><path class="critter flap" d="M-8 -10 Q-18 -40 -34 -34 Q-22 -22 -2 -8 Z"/></g>
   <path class="critter-line" d="M-12 -2 L-16 4 M-4 0 V6"/>
   <g class="crow-head">
     <circle class="critter" cx="10" cy="-18" r="7"/>
-    <path class="critter" d="M15 -20 L25 -17 L15 -15 Z"/>
+    <path class="critter" d="M15 -20 L25 -18 L15 -17 Z"/>
+    <path class="critter crow-jaw" d="M15 -17 L24 -16.5 L15 -15 Z"/>
     <circle class="crow-eye" cx="12" cy="-19" r="1.4"/>
+    <path class="caw" d="M29 -24 L35 -28 M30 -18 L37 -18 M29 -12 L35 -8"/>
   </g>
-</g></g>
+</g></g></g>
 <!-- moonlight on the stone tops -->
 <path class="rim" d="M90 730 Q90 700 120 700 Q150 700 150 730"/>
 <path class="rim" d="M1130 728 Q1130 700 1155 700 Q1180 700 1180 728"/>
