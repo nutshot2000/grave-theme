@@ -53,6 +53,18 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
   @keyframes sparkle { 0%, 100% { opacity: 0.25; transform: scale(0.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(45deg); } }
   @keyframes shoot { 0%, 88% { opacity: 0; transform: translate(0, 0); } 90% { opacity: 0.9; } 97% { opacity: 0; transform: translate(-420px, 210px); } 100% { opacity: 0; transform: translate(-420px, 210px); } }
   @keyframes glow { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+  /* bats swoop as they fly; one roosts under the dead tree and now and then takes a lap of the sky */
+  .bat-swoop { animation: swoop 7s ease-in-out infinite; }
+  .bat2 .bat-swoop { animation-duration: 9s; animation-delay: 2s; }
+  .roost-bat { animation: roost 70s ease-in-out infinite; }
+  .roost-hang { animation: hang 70s linear infinite; }
+  .roost-sway { transform-box: fill-box; transform-origin: top; animation: sway 6s ease-in-out infinite; }
+  .roost-fly { opacity: 0; animation: roostfly 70s linear infinite; }
+  @keyframes swoop { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-34px) rotate(-8deg); } 50% { transform: translateY(6px) rotate(4deg); } 75% { transform: translateY(-20px) rotate(-5deg); } }
+  @keyframes roost { 0%, 70% { transform: translate(403px, 632px); } 75% { transform: translate(300px, 450px); } 81% { transform: translate(90px, 300px); } 87% { transform: translate(560px, 230px); } 93% { transform: translate(430px, 540px); } 96.5%, 100% { transform: translate(403px, 632px); } }
+  @keyframes hang { 0%, 69.5%, 97%, 100% { opacity: 1; } 70%, 96.5% { opacity: 0; } }
+  @keyframes roostfly { 0%, 69.5%, 97%, 100% { opacity: 0; } 70%, 96.5% { opacity: 1; } }
+  @keyframes sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
   @keyframes fly { 0% { transform: translate(-120px, 420px); } 50% { transform: translate(800px, 300px); } 100% { transform: translate(1750px, 380px); } }
   @keyframes flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.35); } }
   .hill-far { fill: #0f1219; }
@@ -111,8 +123,11 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
   @keyframes owlback { 0%, 54%, 66%, 100% { opacity: 1; } 57%, 63% { opacity: 0; } }
   @keyframes owlsleepy { 0%, 20%, 42%, 100% { transform: scaleY(1); } 24%, 38% { transform: scaleY(0.3); } }
   @keyframes owlwink { 0%, 48%, 54%, 100% { transform: scaleY(1); } 50%, 52% { transform: scaleY(0.1); } }
-  .hand { animation: handrise 54s ease-in-out infinite; }
-  .hand-wave { transform-box: fill-box; transform-origin: bottom; animation: handwave 54s ease-in-out infinite; }
+  /* hands: one waves and later beckons; a second one creeps up on the left and grabs at the air */
+  .hand { animation: handrise 90s ease-in-out infinite; }
+  .hand-wave { transform-box: fill-box; transform-origin: bottom; animation: handwave 90s ease-in-out infinite; }
+  .hand2 { animation: hand2rise 77s ease-in-out infinite; }
+  .hand2-grab { transform-box: fill-box; transform-origin: bottom; animation: hand2grab 77s ease-in-out infinite; }
   .bone { fill: none; stroke: #b9b3a3; stroke-width: 4; stroke-linecap: round; }
   @keyframes crowhop { 0%, 30% { transform: translate(0, 0); } 32% { transform: translate(0, -14px); } 34%, 70% { transform: translate(0, 0); } 72% { transform: translate(0, -12px); } 74%, 100% { transform: translate(0, 0); } }
   /* routes: the crow and owl move to a new perch every few minutes */
@@ -161,8 +176,10 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
   @keyframes crowflap { 0%, 30%, 34%, 49%, 58%, 70%, 74%, 100% { transform: scaleX(1) rotate(0deg); } 31%, 33%, 71%, 73% { transform: scaleX(1.2) rotate(-35deg); } 32%, 72% { transform: scaleX(1.2) rotate(10deg); } 51%, 56% { transform: scaleX(1.35) rotate(-58deg); } 53.5% { transform: scaleX(1.35) rotate(-50deg); } }
   @keyframes owlblink { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(0.1); } }
   @keyframes owllook { 0%, 30%, 100% { transform: translateX(0); } 35%, 55% { transform: translateX(-3px); } 60%, 80% { transform: translateX(3px); } }
-  @keyframes handrise { 0%, 38% { transform: translateY(70px); } 42%, 58% { transform: translateY(0); } 62%, 100% { transform: translateY(70px); } }
-  @keyframes handwave { 0%, 44%, 56%, 100% { transform: rotate(0deg); } 46%, 50% { transform: rotate(-14deg); } 48%, 52% { transform: rotate(14deg); } 54% { transform: rotate(-8deg); } }
+  @keyframes handrise { 0%, 8%, 24%, 54%, 74%, 100% { transform: translateY(70px); } 11%, 21%, 57%, 71% { transform: translateY(0); } }
+  @keyframes handwave { 0%, 12%, 19.5%, 59%, 70%, 100% { transform: rotate(0deg) scaleY(1); } 13%, 15%, 17% { transform: rotate(-14deg) scaleY(1); } 14%, 16%, 18% { transform: rotate(14deg) scaleY(1); } 60.5%, 63.5%, 66.5% { transform: rotate(26deg) scaleY(0.82); } 62%, 65%, 68% { transform: rotate(0deg) scaleY(1); } }
+  @keyframes hand2rise { 0%, 30%, 45%, 100% { transform: translateY(70px); } 35%, 42% { transform: translateY(0); } }
+  @keyframes hand2grab { 0%, 35.5%, 37%, 38.5%, 40%, 41.5%, 100% { transform: scale(1, 1) rotate(0deg); } 36.2%, 39.2% { transform: scale(0.82, 0.74) rotate(-10deg); } 37.7%, 40.7% { transform: scale(1.06, 1.04) rotate(6deg); } }
   @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
   @keyframes boo { 0%, 30.3% { opacity: 0; } 30.9%, 33.6% { opacity: 1; } 34.2%, 100% { opacity: 0; } }
   @keyframes snuff { 0%, 45.6% { opacity: 1; } 46.2%, 50.4% { opacity: 0; } 51.6%, 100% { opacity: 1; } }
@@ -316,18 +333,28 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
 <!-- a thin cloud drifting past -->
 <path class="cloud" d="M0 210 Q40 185 90 195 Q130 170 180 190 Q230 180 260 205 Q200 222 120 218 Q50 224 0 210 Z"/>
 <!-- bats -->
-<g class="bat" transform="translate(-200 -200)"><g class="wing"><path d="M0 0 Q-14 -12 -28 -4 Q-20 0 -16 6 Q-8 2 0 6 Q8 2 16 6 Q20 0 28 -4 Q14 -12 0 0 Z"/></g></g>
-<g class="bat bat2" transform="translate(-200 -200)"><g class="wing"><path d="M0 0 Q-10 -9 -20 -3 Q-14 0 -11 4 Q-6 1 0 4 Q6 1 11 4 Q14 0 20 -3 Q10 -9 0 0 Z"/></g></g>
+<g class="bat" transform="translate(-200 -200)"><g class="bat-swoop"><g class="wing"><path d="M0 0 Q-14 -12 -28 -4 Q-20 0 -16 6 Q-8 2 0 6 Q8 2 16 6 Q20 0 28 -4 Q14 -12 0 0 Z"/></g></g></g>
+<g class="bat bat2" transform="translate(-200 -200)"><g class="bat-swoop"><g class="wing"><path d="M0 0 Q-10 -9 -20 -3 Q-14 0 -11 4 Q-6 1 0 4 Q6 1 11 4 Q14 0 20 -3 Q10 -9 0 0 Z"/></g></g></g>
 <!-- hills -->
 <path class="hill-far" d="M0 720 Q300 640 620 700 T1200 680 T1600 650 V1000 H0 Z"/>
 <!-- a dead tree on the far hill -->
 <path class="tree" stroke-width="11" d="M418 810 Q412 700 428 590"/>
 <path class="tree" stroke-width="6" d="M416 790 Q398 800 384 812 M420 792 Q440 800 456 812"/>
 <path class="tree" stroke-width="5" d="M426 620 Q456 600 474 566 M422 646 Q392 628 378 598 M428 592 Q420 560 436 536 M466 578 Q484 570 494 552 M384 606 Q366 600 356 586"/>
+<!-- a bat roosting upside down under a branch -->
+<g class="roost-bat" transform="translate(403 632)">
+  <g class="roost-hang"><g class="roost-sway">
+    <path class="critter" d="M0 0 Q-7 6 -6 16 Q0 23 6 16 Q7 6 0 0 Z M-3 20 L-5 26 L-1 21 Z M3 20 L5 26 L1 21 Z"/>
+  </g></g>
+  <g class="roost-fly"><g class="wing"><path class="critter" d="M0 0 Q-12 -10 -24 -3 Q-17 0 -14 5 Q-7 2 0 5 Q7 2 14 5 Q17 0 24 -3 Q12 -10 0 0 Z"/></g></g>
+</g>
 <!-- a skeleton hand, rising from the right hand graves now and then -->
 <g class="hand" transform="translate(0 70)"><g class="hand-wave">
   <path class="bone" d="M1240 830 V786 M1240 786 L1228 760 M1236 784 L1232 752 M1240 784 L1241 750 M1244 785 L1250 754 M1238 790 L1222 776"/>
 </g></g>
+<g transform="translate(-1190 26)"><g class="hand2" transform="translate(0 70)"><g class="hand2-grab">
+  <path class="bone" d="M1240 830 V786 M1240 786 L1228 760 M1236 784 L1232 752 M1240 784 L1241 750 M1244 785 L1250 754 M1238 790 L1222 776"/>
+</g></g></g>
 <!-- a ghost, behind the near hill and graves so it can hide and peek -->
 <g class="ghost" transform="translate(340 683)"><g class="ghost-body"><g transform="translate(0 37)">
   <ellipse class="ghost-glow" cx="0" cy="-30" rx="60" ry="70"/>
