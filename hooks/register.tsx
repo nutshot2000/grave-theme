@@ -71,8 +71,9 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
   .hill-near { fill: #0b0d11; }
   .stone { fill: #08090c; }
   .ember { fill: #d9822b; opacity: 0.55; animation: flicker 7s ease-in-out infinite; }
-  .fog { fill: #8a93a6; opacity: 0.06; animation: drift 80s linear infinite alternate; }
-  .fog2 { animation-duration: 120s; animation-direction: alternate-reverse; opacity: 0.05; }
+  .fog { fill: url(#fogFade); opacity: 0.16; animation: drift 80s linear infinite alternate; }
+  .fog-stop { stop-color: #8a93a6; }
+  .fog2 { animation-duration: 120s; animation-direction: alternate-reverse; opacity: 0.13; }
   @keyframes twinkle { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 0.2; transform: scale(0.6); } }
   @keyframes flicker { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.35; } }
   @keyframes drift { from { transform: translateX(-120px); } to { transform: translateX(120px); } }
@@ -138,7 +139,7 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
   .owl-route { animation: owlroute 840s ease-in-out infinite; }
   .owl-air { opacity: 0; animation: owlair 840s linear infinite; }
   @keyframes crowroute {
-    0%, 24% { transform: translate(320px, 754px) scale(-1, 1); }
+    0%, 24% { transform: translate(300px, 723px) scale(-1, 1); }
     24.6% { transform: translate(220px, 640px) scale(-1, 1); }
     25.2%, 49% { transform: translate(120px, 698px) scale(-1, 1); }
     49.01% { transform: translate(120px, 698px) scale(1, 1); }
@@ -148,7 +149,7 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
     75.2%, 98% { transform: translate(1480px, 730px) scale(1, 1); }
     98.01% { transform: translate(1480px, 730px) scale(-1, 1); }
     99% { transform: translate(900px, 560px) scale(-1, 1); }
-    100% { transform: translate(320px, 754px) scale(-1, 1); }
+    100% { transform: translate(300px, 723px) scale(-1, 1); }
   }
   @keyframes crowair {
     0%, 24%, 25.2%, 49%, 51%, 74%, 75.2%, 98%, 100% { opacity: 0; }
@@ -172,7 +173,6 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
     0%, 32%, 34%, 65%, 66%, 98%, 100% { opacity: 0; }
     32.1%, 33.9%, 65.1%, 65.9%, 98.1%, 99.9% { opacity: 1; }
   }
-  @keyframes tilt { 0%, 40%, 100% { transform: rotate(0deg); } 45%, 60% { transform: rotate(-22deg); } 65%, 75% { transform: rotate(14deg); } }
   @keyframes crowflap { 0%, 30%, 34%, 49%, 58%, 70%, 74%, 100% { transform: scaleX(1) rotate(0deg); } 31%, 33%, 71%, 73% { transform: scaleX(1.2) rotate(-35deg); } 32%, 72% { transform: scaleX(1.2) rotate(10deg); } 51%, 56% { transform: scaleX(1.35) rotate(-58deg); } 53.5% { transform: scaleX(1.35) rotate(-50deg); } }
   @keyframes owlblink { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(0.1); } }
   @keyframes owllook { 0%, 30%, 100% { transform: translateX(0); } 35%, 55% { transform: translateX(-3px); } 60%, 80% { transform: translateX(3px); } }
@@ -269,8 +269,9 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
     .hill-near { fill: #b8b5ae; }
     .stone { fill: #a19e97; }
     .ember { opacity: 0.35; }
-    .fog { fill: #ffffff; opacity: 0.25; }
-    .fog2 { opacity: 0.2; }
+    .fog { opacity: 0.5; }
+    .fog-stop { stop-color: #ffffff; }
+    .fog2 { opacity: 0.4; }
   }
 </style>
 <defs>
@@ -291,6 +292,10 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
     <stop offset="0.3" stop-color="#e9e3cf" stop-opacity="0.5"/>
     <stop offset="0.55" stop-color="#e9e3cf" stop-opacity="0.12"/>
     <stop offset="1" stop-color="#e9e3cf" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="fogFade">
+    <stop class="fog-stop" offset="0.2" stop-opacity="1"/>
+    <stop class="fog-stop" offset="1" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="ghostGlow">
     <stop offset="0" stop-color="#d8eef0" stop-opacity="0.22"/>
@@ -392,8 +397,8 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
   </g></g>
   <path class="hoot" d="M17 -14 Q21 -19 25 -14 M20 -22 Q25 -28 30 -22"/>
 </g>
-<!-- a crow: the fence posts and the grave tops -->
-<g class="crow-route" transform="translate(320 754)"><g class="crow"><g class="crow-turn">
+<!-- a crow: the grave tops and a fence post -->
+<g class="crow-route" transform="translate(300 723)"><g class="crow"><g class="crow-turn">
   <path class="critter" d="M-14 -2 Q-12 -14 2 -14 Q12 -14 14 -6 L24 -2 L12 -2 Q8 2 -2 2 Z"/>
   <g class="crow-rest"><path class="critter crow-wing" d="M-6 -10 Q-22 -12 -26 -4 Q-16 -4 -4 -2 Z"/></g>
   <g class="crow-air"><path class="critter flap" d="M-8 -10 Q-18 -40 -34 -34 Q-22 -22 -2 -8 Z"/></g>
