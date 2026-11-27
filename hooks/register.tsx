@@ -504,6 +504,29 @@ export const register: Register = on => {
     )
   })
 
+  // Guard the graveyard: while it's on, another plugin can neither paint its
+  // own theme over it nor clear it. /grave off lets them through again.
+  on('theme.set', async ($, e, next) => {
+    const isOurs = e.backdrop !== undefined && 'scene' in e.backdrop && e.backdrop.scene === 'graveyard'
+    const isOff = await $.store.get(OFF_KEY).then(value => value === true).catch(() => true)
+
+    if (isOurs || isOff) {
+      return next(e)
+    }
+
+    return { deny: 'The graveyard theme is on; type /grave off to use another theme.' }
+  })
+
+  on('theme.clear', async ($, e, next) => {
+    const isOff = await $.store.get(OFF_KEY).then(value => value === true).catch(() => true)
+
+    if (isOff) {
+      return next(e)
+    }
+
+    return { deny: 'The graveyard theme is on; type /grave off to clear it.' }
+  })
+
   on('turn.start', async ($, e, next) => {
     await reclaim($)
 
